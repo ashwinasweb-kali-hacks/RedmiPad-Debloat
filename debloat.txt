@@ -1,0 +1,56 @@
+﻿# Redmi Pad SE (yunluo_in) - HyperOS OS1.0.10.0.ULYINXM - system bloat list
+#
+# Method (same as the Xiaomi 14 Civi / Realme debloat): per-user uninstall, not disable.
+#   pm uninstall --user 0 <pkg>        <- apply
+#   cmd package install-existing <pkg> <- rollback (APK stays on the system image)
+# `pm disable-user` is NOT used: this ROM throws "SecurityException: Cannot disable system packages".
+#
+# Only system-flagged packages (/system, /system_ext, /product, /vendor) are listed here.
+# Third-party / preloaded user apps in /data are handled separately - they cannot be
+# restored with install-existing.
+
+# --- ads, telemetry, feedback (no UI loss) ---
+com.miui.msa.global                 # MSA ad SDK, persistent background ad service
+com.miui.analytics                  # MIUI usage analytics
+com.miui.bugreport                  # Mi Feedback / bug report
+com.miui.miservice                  # Services & Feedback
+com.xiaomi.discover                 # GetApps / app suggestions
+com.xiaomi.joyose                   # game-boost + telemetry daemon
+com.xiaomi.mtb                      # factory test box
+
+# --- duplicate / unused MIUI tools ---
+com.miui.cleaner                    # standalone Cleaner (Security app has its own)
+com.miui.phrase                     # quick-reply phrase provider
+com.miui.backup                     # local backup app (adb is used instead)
+
+# --- factory / engineering test junk ---
+com.miui.cit                        # CIT hardware test menu
+com.mediatek.engineermode           # MTK EngineerMode
+com.mediatek.atci.service           # ATCI factory logging
+com.mediatek.mdmlsample             # MDM sample daemon
+com.mediatek.ygps                   # YGPS GPS test app
+com.mediatek.miravision.ui          # MiraVision demo settings UI
+com.mediatek.lbs.em2.ui             # MTK location engineering UI
+com.mediatek.voicecommand           # MTK voice wakeup (unused, no hotword)
+com.debug.loggerui                  # MTK Logger
+com.bsp.catchlog                    # BSP catchlog daemon
+
+# --- AOSP leftovers ---
+com.android.egg                     # Android easter egg
+com.android.traceur                 # System Tracing
+com.android.dreams.basic            # "Colors" screensaver
+
+# --- Google promo / ad plumbing (GMS, Play, GSF, Chrome, Maps, Gmail untouched) ---
+com.google.android.printservice.recommendation   # print-service recommender
+com.google.android.feedback                       # Google feedback
+com.google.android.partnersetup                   # partner bookmarks preload
+com.google.android.onetimeinitializer             # one-time setup initializer
+com.google.android.apps.subscriptions.red         # Google One promo
+com.google.android.federatedcompute                # federated model training
+com.google.android.ondevicepersonalization.services # on-device ad personalization
+com.google.android.adservices.api                  # Privacy Sandbox ads API
+com.google.mainline.adservices                     # Privacy Sandbox mainline
+com.android.hotwordenrollment.okgoogle      # hotword enrollment (Ok Google)
+com.android.hotwordenrollment.xgoogle       # hotword enrollment (2nd slot)
+com.android.providers.partnerbookmarks             # carrier/partner bookmarks
+
